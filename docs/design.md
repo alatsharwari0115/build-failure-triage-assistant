@@ -39,6 +39,7 @@ A service that takes a **failed CI log** and returns **(1) the probable root cau
 5. Retrieval: match the log to the best runbook
 6. LLM call combined with the retrieved runbook
 7. Final README with measured results
+8. Stretch: MCP tool server wrapping "search runbook" and "fetch log"; decide after step 7, once results are measured
 
 ## Success measure
 Share of eval cases where the service picks the correct runbook and states the correct root cause, reported against the fake-answer baseline. Numbers go in the README only after they are measured.
