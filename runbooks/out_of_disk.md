@@ -1,6 +1,6 @@
 # Runbook: No Space Left on Device
 
-## Symptoms (what the log looks like)
+## Symptoms
 - Build, Docker image pull, or test artifact upload fails abruptly with `OSError: [Errno 28] No space left on device` or `ENOSPC`.
 - Logs show disk write failures during package extraction, database seeding, or log file generation.
 - Failure happens mid-job on a specific runner even when no large files were added to the commit.

@@ -1,15 +1,16 @@
-# Runbook: Upstream Service Timeout When Retries Also Fail
+# Runbook: Upstream Service Timeout
 
-## Symptoms (what the log looks like)
-- Build fails during the dependency setup step (pip install, npm ci, or apt-get) before any tests execute.
-- Logs show ReadTimeoutError, ConnectionTimedOut, or ETIMEDOUT pointing to a package registry URL (e.g., pypi.org, registry.npmjs.org).
--  No application test stack traces appear; the job exits with a non-zero setup code (exit code 1 or 2).
+## Symptoms
+- Test execution fails with TimeoutError, ConnectTimeout, or HTTP 504 Gateway Timeout when calling an external API, database, or service.
+- Failure logs show the request hanging for the exact configured client timeout threshold (e.g., 30.0s) before aborting.
+- Multiple unrelated tests hitting the same upstream service fail simultaneously during the same CI run.
+- Retries also fail. This separates it from a flaky test, which passes on retry.
 
 
 ## Likely root cause
-- Transient network congestion, rate limiting from public package registries, or a firewall/proxy outage on the CI runner. In containerized builds, missing local dependency caches force full remote downloads that time out under high concurrency.
+- Upstream service degradation, network congestion, or a slow cold-start of a dependent container (such as a database or mock server) before it is ready to accept connections.
 
 ## Steps
-1. Check public registry status pages (e.g., status.python.org or ://npmjs.com) and verify runner outbound network/proxy connectivity.
-2. Enable or restore CI dependency caching (actions/cache or local artifact mirror) and increase installer timeout flags (e.g., pip --default-timeout=100).
-3. Re-run the failed job; if timeouts persist across multiple runners, escalate to the CI/platform team to inspect network/firewall rules.
+1. Verify dependency service status pages, container startup logs, and whether healthchecks passed before tests began.
+2. Check if active database/HTTP connections hit pool limits or if response times spiked across all endpoints.
+3. Escalate to the owning infrastructure/service team if the external dependency remains degraded.

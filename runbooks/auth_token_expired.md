@@ -1,6 +1,6 @@
 # Runbook: Expired or Invalid Authentication Token
 
-## Symptoms (what the log looks like)
+## Symptoms
 - API integration tests, artifact pulls, or deployment steps fail with `HTTP 401 Unauthorized`, `403 Forbidden`, or `"token expired"` / `"invalid_grant"`.
 - Tests that previously passed suddenly start failing across all branches without any changes to application code.
 - Error trace points to an authorization header, OAuth refresh call, or service account credential check.

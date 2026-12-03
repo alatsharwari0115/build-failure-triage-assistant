@@ -12,4 +12,4 @@ Non-deterministic timing, async race conditions (such as hardcoded sleep() calls
 ## Steps
 1. Check historical flake rate of past 7 days. 
 2. Isolate and reproduce locally: InspInspect the Attempt 1 trace, then run the test in isolation and under stress.
-3. Fix or quarantine: Replace static waits with explicit pollin and If it fails often, quarantine the test and open a ticket.
+3. Fix or quarantine: Replace static waits with explicit polling and If it fails often, quarantine the test and open a ticket.
