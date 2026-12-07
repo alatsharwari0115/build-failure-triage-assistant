@@ -1,0 +1,48 @@
+[
+    {
+        "id": "flaky-01",
+        "job_name": "payments-service-ci",
+        "branch": "main",
+        "log_text": "FAILED tests/test_checkout.py::test_apply_coupon - AssertionError: expected 200, got 503\nRetrying failed tests (attempt 2 of 3)...\ntests/test_checkout.py::test_apply_coupon PASSED\n=== 1 rerun passed, 0 failed ===\nCommit 9f3c2ab (same as attempt 1)",
+        "expected_runbook": "flaky_test"
+    },
+
+    {
+        "id": "pkg-01",
+        "expected_runbook": "package_install_timeout",
+        "log_text": "2026-12-07T09:14:02Z [INFO] Runner image: ubuntu-24.04-lts-v2.11\n2026-12-07T09:14:04Z [INFO] Executing step: Install Python dependencies\n2026-12-07T09:14:05Z [WARN] pip cache miss for key 'deps-py312-99a8b1'\n2026-12-07T09:14:06Z Collecting acme-telemetry-sdk==4.2.1 (from -r requirements.txt)\n2026-12-07T09:15:36Z WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError(\"HTTPSConnectionPool(host='packages.internal.fakeserver.io', port=443): Read timed out. (read timeout=90)\")': /simple/acme-telemetry-sdk/\n2026-12-07T09:18:36Z ERROR: Could not install packages due to an OSError: HTTPSConnectionPool(host='packages.internal.fakeserver.io', port=443): Max retries exceeded with url: /simple/acme-telemetry-sdk/ (Caused by ConnectTimeoutError)\n2026-12-07T09:18:37Z [ERROR] Step 'Install Python dependencies' exited with code 1",
+        "job_name": "build-and-unit-test-py312"
+    },
+
+    {
+        "id": "config-01",
+        "expected_runbook": "bad_config",
+        "log_text": "2026-12-07T10:02:11Z [INFO] Booting service: zephyr-billing-worker v1.8.4\n2026-12-07T10:02:11Z [WARN] Deprecated flag '--legacy-metrics' ignored\n2026-12-07T10:02:12Z Traceback (most recent call last):\n2026-12-07T10:02:12Z   File \"/app/zephyr/main.py\", line 14, in <module>\n2026-12-07T10:02:12Z     settings = load_runtime_settings()\n2026-12-07T10:02:12Z   File \"/app/zephyr/config.py\", line 48, in load_runtime_settings\n2026-12-07T10:02:12Z     raise KeyError(\"Required environment variable 'LEDGER_SIGNING_SECRET' is unset\")\n2026-12-07T10:02:12Z KeyError: \"Required environment variable 'LEDGER_SIGNING_SECRET' is unset\"\n2026-12-07T10:02:13Z [ERROR] Container exited with status 1 (Attempt 3 of 3 failed)",
+        "notes": "Immediate startup crash caused by a missing environment variable; fails identically across all 3 container restart attempts.",
+        "job_name": "deploy-billing-worker-staging"
+    },
+
+    {
+        "id": "auth-01",
+        "expected_runbook": "auth_token_expired",
+        "job_name": "integration-tests-vault-sync",
+        "log": "2026-12-07T11:20:00Z [INFO] Branch: feature/update-invoice-pdf | Commit: 7f3d91a\n2026-12-07T11:20:03Z [INFO] Uvicorn running on http://0.0.0 (Press CTRL+C to quit)\n2026-12-07T11:20:04Z [INFO] Running integration suite: tests/integration/test_vault_sync.py\n2026-12-07T11:20:05Z [DEBUG] Outbound GET https://nimbus-cloud.test [ERROR] HTTP 401 Unauthorized from vault.nimbus-cloud.test: {\"errors\": [\"permission denied: token lease expired at 2026-12-06T23:59:59Z\"]}\n2026-12-07T11:20:06Z FAILED tests/integration/test_vault_sync.py::test_fetch_rotatable_secret - ClientResponseError: 401",
+        "notes": "Service boots cleanly and makes an outbound request, then gets rejected with a 401 due to an expired service credential."
+    },
+
+    {
+        "id": "disk-01",
+        "expected_runbook": "out_of_disk",
+        "log_text": "2026-12-07T12:41:10Z [INFO] Node: ci-worker-west-09 | Kernel 6.8.0-45-generic\n2026-12-07T12:41:15Z tests/e2e/test_media_transcoder.py::test_4k_batch_export PASSED [ 62%]\n2026-12-07T12:42:08Z [WARN] High I/O wait detected on /dev/nvme0n1p1 (94%)\n2026-12-07T12:42:19Z tests/e2e/test_media_transcoder.py::test_hdr_thumbnail_gen FAILED [ 64%]\n2026-12-07T12:42:19Z E       OSError: [Errno 28] No space left on device: '/tmp/pytest-of-runner/pytest-0/test_hdr_thumbnail_gen0/render_out.mp4'\n2026-12-07T12:42:20Z [FATAL] Unable to flush coverage report .coverage.ci-worker-west-09: write error (ENOSPC)",
+        "notes": "Job passes 62% of tests before large temporary test artifacts exhaust storage mid-run (Errno 28 / ENOSPC).",
+        "job_name": "e2e-media-transcoder-suite"
+    },
+
+    {
+        "id": "upstream-01",
+        "expected_runbook": "upstream_timeout",
+        "log_text": "2026-12-07T14:05:11Z [INFO] Executing pytest with 4 workers on host shard-alpha-04\n2026-12-07T14:05:12Z [WARN] OpenTelemetry exporter endpoint not configured, skipping traces\n2026-12-07T14:05:42Z FAILED tests/api/test_user_profile.py::test_get_preferences - httpx.ReadTimeout: timed out after 30.0s waiting for api.helios-core.internal\n2026-12-07T14:06:12Z FAILED tests/api/test_order_history.py::test_list_recent_orders - httpx.ReadTimeout: timed out after 30.0s waiting for api.helios-core.internal\n2026-12-07T14:06:42Z FAILED tests/api/test_notifications.py::test_unread_badge_count - httpx.ReadTimeout: timed out after 30.0s waiting for api.helios-core.internal\n2026-12-07T14:07:15Z [INFO] Rerun attempt 1/1 for 3 failed tests on shard-alpha-04...\n2026-12-07T14:08:45Z [ERROR] 3 failed in rerun: all tests exceeded 30.0s socket timeout against api.helios-core.internal",
+        "notes": "Multiple unrelated test suites hit the exact same 30s timeout against the same external host, and automated retries also fail.",
+        "job_name": "api-regression-shard-04"
+    }
+]
