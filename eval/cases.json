@@ -26,7 +26,7 @@
         "id": "auth-01",
         "expected_runbook": "auth_token_expired",
         "job_name": "integration-tests-vault-sync",
-        "log": "2026-12-07T11:20:00Z [INFO] Branch: feature/update-invoice-pdf | Commit: 7f3d91a\n2026-12-07T11:20:03Z [INFO] Uvicorn running on http://0.0.0 (Press CTRL+C to quit)\n2026-12-07T11:20:04Z [INFO] Running integration suite: tests/integration/test_vault_sync.py\n2026-12-07T11:20:05Z [DEBUG] Outbound GET https://nimbus-cloud.test [ERROR] HTTP 401 Unauthorized from vault.nimbus-cloud.test: {\"errors\": [\"permission denied: token lease expired at 2026-12-06T23:59:59Z\"]}\n2026-12-07T11:20:06Z FAILED tests/integration/test_vault_sync.py::test_fetch_rotatable_secret - ClientResponseError: 401",
+        "log_text": "2026-12-07T11:20:00Z [INFO] Branch: feature/update-invoice-pdf | Commit: 7f3d91a\n2026-12-07T11:20:03Z [INFO] Uvicorn running on http://0.0.0 (Press CTRL+C to quit)\n2026-12-07T11:20:04Z [INFO] Running integration suite: tests/integration/test_vault_sync.py\n2026-12-07T11:20:05Z [DEBUG] Outbound GET https://nimbus-cloud.test [ERROR] HTTP 401 Unauthorized from vault.nimbus-cloud.test: {\"errors\": [\"permission denied: token lease expired at 2026-12-06T23:59:59Z\"]}\n2026-12-07T11:20:06Z FAILED tests/integration/test_vault_sync.py::test_fetch_rotatable_secret - ClientResponseError: 401",
         "notes": "Service boots cleanly and makes an outbound request, then gets rejected with a 401 due to an expired service credential."
     },
 
