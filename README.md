@@ -26,7 +26,7 @@ Example response from `POST /triage`:
   "root_cause": "flaky tests",
   "confidence": "low",
   "steps": [
-    "check historical flakyness rate",
+    "check historical flakiness rate",
     "isolate and re-run"
   ],
   "runbook_used": null
@@ -54,7 +54,7 @@ pytest -v
 ```
 
 ## Evaluation
-- 6 labeled failure cases, scored by eval/run_eval.py. Baseline with the placeholder endpoint: 0/6 (0%), Dec 7.
+- 6 labeled failure cases, scored by `eval/run_eval.py`. Baseline with the placeholder endpoint: 0/6 (0%), Dec 7.
 
 ## Roadmap
 - [x] Design, runbooks, API skeleton, eval harness, Docker, CI
