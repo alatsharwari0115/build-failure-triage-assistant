@@ -10,4 +10,4 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - run: pytest -v
-      - run: docker build
+      - run: docker build -t triage-assistant .
