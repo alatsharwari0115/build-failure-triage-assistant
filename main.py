@@ -20,4 +20,4 @@ class TriageResponse(BaseModel):
 
 @app.post("/triage", response_model=TriageResponse)
 async def triage_log_text(payload: TriageRequest):
-    return {'root_cause':'flaky tests','confidence':'low','steps':['check historical flakyness rate', 'isolate and re-run'],'runbook_used':None }
+    return {'root_cause':'flaky tests','confidence':'low','steps':['check historical flakiness rate', 'isolate and re-run'],'runbook_used':None }
