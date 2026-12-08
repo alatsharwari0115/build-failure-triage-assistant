@@ -9,8 +9,10 @@ A service that takes a failed CI log and returns a probable root cause and runbo
 |---|---|---|
 | POST | `/triage` | Returns a probable root cause and next steps for a failed CI log |
 
-Example request body for `POST /triage`:
 Currently returns a fixed placeholder answer; retrieval and LLM analysis are the next steps.
+
+Example request body for `POST /triage`:
+
 ```json
 {
   "log_text": "FAILED tests/test_checkout.py::test_apply_coupon - AssertionError: expected 200, got 503",
