@@ -77,9 +77,9 @@ def best_runbook(log_text: str, runbooks: dict[str, dict[str, str | list[str]]])
 
 if __name__ == "__main__":
     loaded = load_runbooks()
-    for rb_name, parts in loaded.items():
-        print(f"=== {rb_name} ===")
-        print("Symptoms:", parts["symptoms"])
-        print("Root Cause:", parts["likely_root_cause"])
-        print("Steps:", parts["steps"])
-        print()
+    # for rb_name, parts in loaded.items():
+    #     print(f"=== {rb_name} ===")
+    #     print("Symptoms:", parts["symptoms"])
+    #     print("Root Cause:", parts["likely_root_cause"])
+    #     print("Steps:", parts["steps"])
+    #     print()

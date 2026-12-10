@@ -1,8 +1,12 @@
 from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
+from runbooks import best_runbook, load_runbooks
+ 
+RUNBOOKS = load_runbooks()
 
 app = FastAPI()
+
 
 class TriageRequest(BaseModel):
     log_text: str
@@ -19,5 +23,13 @@ class TriageResponse(BaseModel):
     runbook_used: str | None = None
 
 @app.post("/triage", response_model=TriageResponse)
-async def triage_log_text(payload: TriageRequest):
-    return {'root_cause':'flaky tests','confidence':'low','steps':['check historical flakiness rate', 'isolate and re-run'],'runbook_used':None }
+def triage_log_text(payload: TriageRequest):
+    runbook_name, _ = best_runbook(payload.log_text,RUNBOOKS)
+
+    #if matches
+    if runbook_name is not None:
+        details = RUNBOOKS[runbook_name]
+        return {'root_cause':details['likely_root_cause'],'confidence':'low','steps':details['steps'],'runbook_used':runbook_name }
+    
+    #if no match
+    return {'root_cause':'Unknown issue — no matching runbook found.','confidence':'low','steps':['1. Inspect the full log output manually. 2.Escalate to the on-call or owning team'],'runbook_used': None}
